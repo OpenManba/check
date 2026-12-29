@@ -1,4 +1,4 @@
-# Which screen version does a Manba One V2 have?
+# <img src="mark.svg" width="32" alt=""> Which screen version does a Manba One V2 have?
 
 OpenManba is a hobby project for custom firmware on the screen of the Manba One V2 controller: your own startup logo, idle animations and a few small games. It is not by Manba and not released yet.
 
