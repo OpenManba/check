@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="140" viewBox="0 0 720 140" role="img" aria-label="Check my controller">
+  <rect width="720" height="140" rx="70" fill="#38d088"/>
+  <text x="80" y="88" textLength="450" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="700" fill="#000">Check my controller</text>
+  <path d="M616 46l24 24-24 24M638 70h-50" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

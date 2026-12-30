@@ -486,6 +486,7 @@
     <div class="stack">
       <div class="ask"><p>Roughly when did you buy it?</p><div class="row"><select id="month" aria-label="Month"><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select><select id="year" aria-label="Year"><option value="">Year</option><option>2024</option><option>2025</option><option>2026</option></select></div></div>
       <div class="ask"><p>Have you ever updated its firmware?</p><div class="row"><select id="updated" aria-label="Updated"><option>Not sure</option><option>No</option><option>Yes</option></select></div></div>
+      <div class="ask" id="ask-who" hidden><label for="who">Who are you?<br>For example your Reddit, GitHub or eBay name.</label><input id="who" type="text" maxlength="100" placeholder="Optional" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
       <div class="ask"><label for="coffee">Would you like a coffee/beer for your help?<br>Leave your Ko&#8209;fi, PayPal or similar.</label><input id="coffee" type="text" maxlength="200" placeholder="Optional" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
       <label><input type="checkbox" id="tell"><span>Send me a message when the project is ready</span></label>
       <p>Switch the controller on.<br>More than 20% battery is recommended.</p>
@@ -516,7 +517,7 @@
       <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>The version of the screen firmware and your answers are always sent.</span></p>
       <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>A copy of the screen firmware is only sent if this version has not been seen yet.</span></p>
       <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Your settings and paired devices are never read. They are stored in a separate area.</span></p>
-      <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Everything is encrypted. Only the person who gave you this link can open it.</span></p>
+      <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Everything is encrypted. Only the owner of the project can open it.</span></p>
       <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>This takes less than 1 minute, or about 6 minutes if a copy is needed.</span></p>
     </div>
   </section>
@@ -836,12 +837,16 @@ const draw = (root = document) => {
 };
 
 const $ = id => document.getElementById(id);
+$('ask-who').hidden = location.pathname !== '/'; // a personal link says it already
 const say = text => { $('status').textContent = text; };
 const note = text => { $('log').textContent += `${text}\n`; };
 const minutes = n => (n < 1 ? 'Less than 1 minute left.' : `About ${Math.ceil(n)} minutes left.`);
 let sealed;
 const PLACES = [...Array.from({ length: 15 }, (_, i) => 0x2000 + i * 0x7000), 0x37d00, 0x46c00];
-const KNOWN = { '62bf5e68f204370da68f0aa21002d919bb2cd3b47b887e52e1b5ca3eed211db7': '2.0.4' };
+const KNOWN = {
+  '62bf5e68f204370da68f0aa21002d919bb2cd3b47b887e52e1b5ca3eed211db7': '2.0.4',
+  '0f59ef8fd8b8837ead997567be6706630700b606d1daf67eb93f07240b30854b': '2.0.2',
+};
 
 async function versionOf(link) {
   if (!link.valid) throw new Error('This device is not a Manba One V2. Click Connect and choose another device.');
@@ -961,7 +966,7 @@ async function start(all) {
       $('work-name').textContent = 'Reading a copy of this version';
       code = await program(device, link);
     }
-    const about = { version: version ?? 'new', bought: `${$('month').value} ${$('year').value}`.trim() || 'Not sure', updated: $('updated').value, coffee: $('coffee').value.trim(), tell: $('tell').checked };
+    const about = { version: version ?? 'new', bought: `${$('month').value} ${$('year').value}`.trim() || 'Not sure', updated: $('updated').value, coffee: $('coffee').value.trim(), who: $('who').value.trim(), tell: $('tell').checked };
     $('result').textContent = version
       ? `Your controller has version ${version}, which is already known. No copy was sent.`
       : 'Your controller has a version that has not been seen before. The copy helps to support it.';
