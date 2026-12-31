@@ -1,10 +1,11 @@
-# <img src="mark.svg" width="32" alt=""> Which screen version does a Manba One V2 have?
+# <img src="mark.svg" width="32" alt=""> Which screen version does your controller have?
 
 <p align="center"><a href="https://check.openmanba.dev/"><img src="start.svg" width="720" alt="Check my controller"></a></p>
 <h2 align="center"><a href="https://check.openmanba.dev/">check.openmanba.dev</a></h2>
 <p align="center">Open it in Chrome or Edge on a computer or Android phone with Bluetooth.<br>It takes less than 1 minute, or about 6 minutes if your version is new.<br>Nothing on the controller is changed.</p>
 
 OpenManba is a hobby project for custom firmware on the screen of the Manba One V2 controller: your own startup logo, idle animations and a few small games. It is not by Manba and not released yet.
+The page also accepts controllers that look like it, such as the Cyberwolf Vision Alpha, to find out whether they have the same screen firmware.
 
 | Games menu | Stack | Own animation as the idle screen |
 |---|---|---|
@@ -19,8 +20,9 @@ So far two versions of the official screen firmware are known, 2.0.4 and 2.0.2. 
 3. Only if they differ, it reads the whole screen firmware, twice, to be sure.
 4. It sends the result to the server it came from, encrypted. Only the owner of the project can open it.
 
-**Always sent:** the version, and what you fill in: when you bought the controller, whether you ever updated it, whether you want a message later, your user name, and an address for a coffee. What you fill in is optional.
+**Always sent:** the version, and what you fill in: which controller you have, when you bought it, whether you ever updated it, whether you want a message later, your user name, and an address for a coffee. What you fill in is optional.
 **Sent only if the version is new:** a copy of the screen firmware.
+**Sent only if you click Send report or It does not open:** a short report for a controller that does not fit. It contains your answers and the log of the page, but no firmware.
 **Never read:** your settings and paired devices. They are stored at `0x700000` and above; the page reads nothing above `0x200000`.
 
 ## Can it change the controller?
@@ -31,7 +33,7 @@ The controller has to be in its upgrade mode, because the screen firmware can on
 
 ## Who can use it?
 
-Everybody with a Manba One V2. Some people got a link of their own, which takes one result. The open page takes 20 results a day, so that nobody can fill the server. If yours is refused, try again the next day.
+Everybody with a Manba One V2 or a controller that looks like it. On another controller, the four buttons may do something else. Some people got a link of their own, which takes one result. The open page takes 20 results a day, so that nobody can fill the server. If yours is refused, try again the next day.
 
 The server keeps the time and the result, not your IP address. The page is delivered through Cloudflare.
 

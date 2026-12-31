@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
-<title>Screen version of a Manba One V2</title>
+<title>Screen version of a controller</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+CiAgPHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjAiIGZpbGw9IiMwMDAwMDAiLz4KICA8cGF0aCBkPSJNMjEgNDhWMzZBMTUgMTUgMCAwIDEgMzYgMjFINjBBMTUgMTUgMCAwIDEgNzUgMzZWNjBBMTUgMTUgMCAwIDEgNjAgNzVINDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4ZDA4OCIgc3Ryb2tlLXdpZHRoPSIxOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMjEiIGN5PSI3NSIgcj0iOSIgZmlsbD0iIzk4NzhmZiIvPgo8L3N2Zz4K">
 <style>
 @layer tokens, base, components, states;
@@ -464,12 +464,12 @@
 </svg>
 
 <p class="name"><img class="mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+CiAgPHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjAiIGZpbGw9IiMwMDAwMDAiLz4KICA8cGF0aCBkPSJNMjEgNDhWMzZBMTUgMTUgMCAwIDEgMzYgMjFINjBBMTUgMTUgMCAwIDEgNzUgMzZWNjBBMTUgMTUgMCAwIDEgNjAgNzVINDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4ZDA4OCIgc3Ryb2tlLXdpZHRoPSIxOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMjEiIGN5PSI3NSIgcj0iOSIgZmlsbD0iIzk4NzhmZiIvPgo8L3N2Zz4K" alt="">OpenManba</p>
-<h1>Which screen version does your Manba One V2 have?</h1>
-<p class="lead">This page finds out over Bluetooth and sends the answer.<br>Nothing on the controller is changed.</p>
+<h1>Which screen version does your controller have?</h1>
+<p class="lead">This page finds out over Bluetooth and sends the answer.<br>Nothing on the controller is changed.<br>It is for the Manba One V2 and for controllers that look like it.</p>
 <main class="stack">
   <section class="card" data-topic="low" id="nobt" hidden>
     <h2>Bluetooth is not available in this browser</h2>
-    <p>Open this link in Chrome on Windows, Mac or Android, or in Edge on Windows or Mac.</p>
+    <p id="nobt-how">Open this link in Chrome on Windows, Mac or Android, or in Edge on Windows or Mac.</p>
     <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>iPhone and iPad are not supported.</span></p>
   </section>
   <section class="card" id="progress"><details><summary><svg class="icon" aria-hidden="true"><use href="#i-games"/></svg><h2>Photos of the progress so far</h2></summary><div class="stack">
@@ -484,6 +484,7 @@
     <header><svg class="icon" aria-hidden="true"><use href="#i-bluetooth"/></svg><h2>Connect</h2></header>
     <figure class="pad" data-pad="L3 R3 BACK START"></figure>
     <div class="stack">
+      <div class="ask"><p>Which controller do you have?</p><div class="row"><select id="model" aria-label="Controller"><option>Manba One V2</option><option>Cyberwolf Vision Alpha</option><option>Cyberwolf Vision Alpha Pro</option><option>Beitong Kunpeng 50</option><option>Another controller</option></select></div><input id="model-name" type="text" maxlength="100" placeholder="Brand and name" aria-label="Brand and name" autocomplete="off" spellcheck="false" hidden></div>
       <div class="ask"><p>Roughly when did you buy it?</p><div class="row"><select id="month" aria-label="Month"><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select><select id="year" aria-label="Year"><option value="">Year</option><option>2024</option><option>2025</option><option>2026</option></select></div></div>
       <div class="ask"><p>Have you ever updated its firmware?</p><div class="row"><select id="updated" aria-label="Updated"><option>Not sure</option><option>No</option><option>Yes</option></select></div></div>
       <div class="ask" id="ask-who" hidden><label for="who">Who are you?<br>For example your Reddit, GitHub or eBay name.</label><input id="who" type="text" maxlength="100" placeholder="Optional" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
@@ -495,6 +496,7 @@
       <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Do not press any other buttons, because this could reset the controller.</span></p>
       <p>Click <b>Connect</b> and choose <b>Manba Screen Update</b> in the list.</p>
       <div class="row"><button id="go">Connect</button><button id="any" class="alt">Show all devices</button></div>
+      <div class="ask" id="other" hidden><p>On your controller, these buttons may do something else.<br>If the upgrade page does not open, you can report that instead.</p><div class="row"><button id="closed" class="alt">It does not open</button></div></div>
     </div>
   </article>
   <section class="card" data-topic="link" id="work" tabindex="-1" hidden>
@@ -503,6 +505,7 @@
     <p id="status" role="status"></p>
     <p class="note" id="keep"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Keep the controller nearby and this page open.</span></p>
     <div class="row" id="row" hidden><button id="again" hidden>Send again</button></div>
+    <div class="ask" id="offer" hidden><p>You can send what the page found out.<br>This helps to find out which controllers fit.</p><div class="row"><button id="report">Send report</button></div></div>
   </section>
   <section class="card" data-topic="power" id="done" tabindex="-1" hidden>
     <header><svg class="icon" aria-hidden="true"><use href="#i-done"/></svg><h2>Sent</h2></header>
@@ -516,6 +519,7 @@
     <div class="stack">
       <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>The version of the screen firmware and your answers are always sent.</span></p>
       <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>A copy of the screen firmware is only sent if this version has not been seen yet.</span></p>
+      <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>If your controller does not fit, you can send a report. It contains your answers and the log below, but no firmware.</span></p>
       <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Your settings and paired devices are never read. They are stored in a separate area.</span></p>
       <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Everything is encrypted. Only the owner of the project can open it.</span></p>
       <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>This takes less than 1 minute, or about 6 minutes if a copy is needed.</span></p>
@@ -849,7 +853,7 @@ const KNOWN = {
 };
 
 async function versionOf(link) {
-  if (!link.valid) throw new Error('This device is not a Manba One V2. Click Connect and choose another device.');
+  if (!link.valid) throw new Error('The screen firmware of this controller is different from that of the Manba One V2.');
   const pieces = new Uint8Array(PLACES.length * 256);
   for (const [i, at] of PLACES.entries()) {
     pieces.set(await link.read(at, 256), i * 256);
@@ -907,6 +911,7 @@ async function seal(data) {
 
 function finish(sent) {
   $('work').hidden = sent;
+  $('offer').hidden = true;
   $('done').hidden = !sent;
   $('row').hidden = $('again').hidden = sent;
   $('bar').hidden = $('keep').hidden = true;
@@ -946,8 +951,25 @@ async function deliver() {
   $('again').disabled = false;
 }
 
+const model = () => ($('model').value === 'Another controller' ? $('model-name').value.trim() || 'Another controller' : $('model').value);
+const answers = version => ({ version, model: model(), bought: `${$('month').value} ${$('year').value}`.trim() || 'Not sure', updated: $('updated').value, coffee: $('coffee').value.trim(), who: $('who').value.trim(), tell: $('tell').checked });
+
+async function report(why) {
+  $('connect').hidden = $('about').hidden = $('progress').hidden = $('offer').hidden = true;
+  $('work').hidden = false;
+  $('bar').hidden = $('keep').hidden = true;
+  $('work-name').textContent = 'Sending the report';
+  $('work').focus();
+  const about = { ...answers('none'), why, log: $('log').textContent.slice(-4000) };
+  $('result').textContent = 'The report helps to find out which controllers fit.';
+  $('later').hidden = !about.tell;
+  sealed = await seal(await pack(about, new Uint8Array()));
+  await deliver();
+}
+
 async function start(all) {
   let device;
+  $('offer').hidden = true;
   $('go').disabled = $('any').disabled = true;
   try {
     device = await pickDevice(all);
@@ -966,9 +988,9 @@ async function start(all) {
       $('work-name').textContent = 'Reading a copy of this version';
       code = await program(device, link);
     }
-    const about = { version: version ?? 'new', bought: `${$('month').value} ${$('year').value}`.trim() || 'Not sure', updated: $('updated').value, coffee: $('coffee').value.trim(), who: $('who').value.trim(), tell: $('tell').checked };
+    const about = answers(version ?? 'new');
     $('result').textContent = version
-      ? `Your controller has version ${version}, which is already known. No copy was sent.`
+      ? `Your controller has version ${version}, which is already known. No copy was sent.${$('model').value === 'Manba One V2' ? '' : ' It is the same screen firmware as on a Manba One V2.'}`
       : 'Your controller has a version that has not been seen before. The copy helps to support it.';
     $('later').hidden = !about.tell;
     sealed = await seal(await pack(about, code));
@@ -981,6 +1003,8 @@ async function start(all) {
       $('work-name').textContent = 'The result was not sent';
       $('bar').hidden = $('keep').hidden = true;
       say(e.message);
+      failed = e.message;
+      $('offer').hidden = false;
     }
   } finally {
     device?.gatt.disconnect();
@@ -988,6 +1012,14 @@ async function start(all) {
   }
 }
 
+let failed = '';
+$('model').onchange = () => {
+  $('model-name').hidden = $('model').value !== 'Another controller';
+  $('other').hidden = $('model').value === 'Manba One V2';
+};
+$('model').onchange(); // a browser may keep the choice over a reload
+$('closed').onclick = () => report('The upgrade page does not open.');
+$('report').onclick = () => report(failed);
 $('go').onclick = () => start(false);
 $('any').onclick = () => start(true);
 $('again').onclick = deliver;
@@ -1002,10 +1034,15 @@ $('copy').onclick = async () => {
   }
 };
 draw();
-if (!navigator.bluetooth) {
-  $('nobt').hidden = false;
-  $('connect').classList.add('off');
-  $('go').disabled = $('any').disabled = true;
+function bluetooth(usable) {
+  $('nobt').hidden = usable;
+  $('connect').classList.toggle('off', !usable);
+  $('go').disabled = $('any').disabled = !usable;
+}
+bluetooth(!!navigator.bluetooth);
+if (navigator.brave) {
+  $('nobt-how').innerHTML = 'Use Chrome or Edge.<br>Or open <code>brave://flags</code>, turn on <b>Web Bluetooth API</b>, then restart Brave.';
+  navigator.bluetooth?.getAvailability?.().then(bluetooth, () => {});
 }
 </script>
 </body>
