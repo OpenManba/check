@@ -502,8 +502,10 @@
       <p>Switch the controller on.<span class="hint">More than 20% battery is recommended.</span></p>
       <p>Hold these four buttons together until the upgrade page appears on the controller.</p>
       <p><span class="keys"><kbd>L3</kbd> <kbd>R3</kbd> <kbd>BACK</kbd> <kbd>START</kbd></span><span class="hint keys-hint"><span>It's awkward! Take your time.</span> <span>For L3 and R3, press the sticks in.</span></span></p>
-      <p>Click <b>Connect</b> and choose <b>Manba Screen Update</b> in the list.</p>
-      <div class="row"><button id="go">Connect</button><button id="any" class="alt">Show all devices</button></div>
+      <p id="find">Click <b>Connect</b> and choose <b>Manba Screen Update</b> in the list.</p>
+      <p id="find-other" hidden>Click <b>Connect</b> and choose your controller in the list.<span class="hint">The name may contain “Update”.</span></p>
+      <div class="row"><button id="go">Connect</button></div>
+      <div class="ask" id="missing" hidden><p>Was your controller not in the list?<span class="hint">Check that the upgrade page is still open on it.</span></p><div class="row"><button id="any" class="alt">Show all devices</button></div></div>
       <div class="ask" id="other" hidden><p>On your controller, these buttons may do something else.<span class="hint">If the upgrade page does not open, you can report that instead.</span></p><div class="row"><button id="closed" class="alt">It does not open</button></div></div>
     </div>
   </article>
@@ -977,10 +979,10 @@ async function report(why) {
 
 async function start(all) {
   let device;
-  $('offer').hidden = true;
+  $('offer').hidden = $('missing').hidden = true;
   $('go').disabled = $('any').disabled = true;
   try {
-    device = await pickDevice(all);
+    device = await pickDevice(all, { filters: [{ services: [0xfeff] }], services: [] });
     $('connect').hidden = $('about').hidden = $('progress').hidden = true;
     $('work').hidden = $('bar').hidden = $('keep').hidden = false;
     $('bar').value = 0;
@@ -1013,7 +1015,7 @@ async function start(all) {
       say(e.message);
       failed = e.message;
       $('offer').hidden = false;
-    }
+    } else $('missing').hidden = all;
   } finally {
     device?.gatt.disconnect();
     $('go').disabled = $('any').disabled = false;
@@ -1023,7 +1025,10 @@ async function start(all) {
 let failed = '';
 $('model').onchange = () => {
   $('model-name').hidden = $('model').value !== 'Another controller';
-  $('other').hidden = $('model').value === 'Manba One V2';
+  const manba = $('model').value === 'Manba One V2';
+  $('other').hidden = $('find-other').hidden = manba;
+  $('find').hidden = !manba;
+  $('missing').hidden = true;
 };
 $('model').onchange(); // a browser may keep the choice over a reload
 $('closed').onclick = () => report('The upgrade page does not open.');
