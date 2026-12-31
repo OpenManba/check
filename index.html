@@ -444,6 +444,7 @@
 }
 .pad svg { max-width: none; }
 .hint { display: block; margin-top: 4px; color: var(--second, var(--quiet)); font-size: var(--small); }
+.keys-hint { margin-top: 12px; line-height: 1.5; > span { display: inline-block; } }
 .ask select { font-weight: 400; }
 .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .photos figure { margin: 0; }
@@ -499,8 +500,8 @@
       <div class="ask"><label for="coffee">Would you like a coffee/beer for your help?<span class="hint">Leave your Ko&#8209;fi, PayPal or similar.</span></label><input id="coffee" type="text" maxlength="200" placeholder="Optional" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
       <label><input type="checkbox" id="tell"><span>Send me a message when the project is ready</span></label>
       <p>Switch the controller on.<span class="hint">More than 20% battery is recommended.</span></p>
-      <p>Hold these four buttons together until the upgrade page appears on the controller.<span class="hint">For L3 and R3, press the sticks in.</span></p>
-      <p><span class="keys"><kbd>L3</kbd> <kbd>R3</kbd> <kbd>BACK</kbd> <kbd>START</kbd></span></p>
+      <p>Hold these four buttons together until the upgrade page appears on the controller.</p>
+      <p><span class="keys"><kbd>L3</kbd> <kbd>R3</kbd> <kbd>BACK</kbd> <kbd>START</kbd></span><span class="hint keys-hint"><span>It's awkward! Take your time.</span> <span>For L3 and R3, press the sticks in.</span></span></p>
       <p>Click <b>Connect</b> and choose <b>Manba Screen Update</b> in the list.</p>
       <div class="row"><button id="go">Connect</button><button id="any" class="alt">Show all devices</button></div>
       <div class="ask" id="other" hidden><p>On your controller, these buttons may do something else.<span class="hint">If the upgrade page does not open, you can report that instead.</span></p><div class="row"><button id="closed" class="alt">It does not open</button></div></div>
