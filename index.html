@@ -493,7 +493,7 @@
     <header><svg class="icon" aria-hidden="true"><use href="#i-bluetooth"/></svg><h2>Connect</h2></header>
     <figure class="pad" data-pad="L3 R3 BACK START"></figure>
     <div class="stack">
-      <div class="ask"><p>Which controller do you have?</p><div class="row"><select id="model" aria-label="Controller"><option>Manba One V2</option><option>Cyberwolf Vision Alpha</option><option>Cyberwolf Vision Alpha Pro</option><option>Beitong Kunpeng 50</option><option>Another controller</option></select></div><input id="model-name" type="text" maxlength="100" placeholder="Brand and name" aria-label="Brand and name" autocomplete="off" spellcheck="false" hidden></div>
+      <div class="ask"><p>Which controller do you have?</p><div class="row"><select id="model" aria-label="Controller" required><option value="">Choose</option><option>Manba One V2</option><option>Cyberwolf Vision Alpha</option><option>Cyberwolf Vision Alpha Pro</option><option>Beitong Kunpeng 50</option><option>Another controller</option></select></div><input id="model-name" type="text" maxlength="100" placeholder="Brand and name" aria-label="Brand and name" autocomplete="off" spellcheck="false" hidden></div>
       <div class="ask"><p>Roughly when did you buy it?</p><div class="row"><select id="month" aria-label="Month"><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select><select id="year" aria-label="Year"><option value="">Year</option><option>2024</option><option>2025</option><option>2026</option></select></div></div>
       <div class="ask"><p>Have you ever updated its firmware?</p><div class="row"><select id="updated" aria-label="Updated"><option>Not sure</option><option>No</option><option>Yes</option></select></div></div>
       <div class="ask" id="ask-who" hidden><label for="who">Who are you?<span class="hint">For example your Reddit, GitHub or YouTube name.</span></label><input id="who" type="text" maxlength="100" placeholder="Optional" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
@@ -960,7 +960,7 @@ async function deliver() {
   $('again').disabled = false;
 }
 
-const model = () => ($('model').value === 'Another controller' ? $('model-name').value.trim() || 'Another controller' : $('model').value);
+const model = () => ($('model').value === 'Another controller' ? $('model-name').value.trim() || 'Another controller' : $('model').value || 'Not said');
 const answers = version => ({ version, model: model(), bought: `${$('month').value} ${$('year').value}`.trim() || 'Not sure', updated: $('updated').value, coffee: $('coffee').value.trim(), who: $('who').value.trim(), tell: $('tell').checked });
 
 async function report(why) {
@@ -1024,14 +1024,14 @@ async function start(all) {
 let failed = '';
 $('model').onchange = () => {
   $('model-name').hidden = $('model').value !== 'Another controller';
-  $('other').hidden = $('model').value === 'Manba One V2';
+  $('other').hidden = ['', 'Manba One V2'].includes($('model').value);
   $('missing').hidden = true;
 };
 $('model').onchange(); // a browser may keep the choice over a reload
 $('closed').onclick = () => report('The upgrade page does not open.');
 $('report').onclick = () => report(failed);
-$('go').onclick = () => start(false);
-$('any').onclick = () => start(true);
+$('go').onclick = () => $('model').reportValidity() && start(false);
+$('any').onclick = () => $('model').reportValidity() && start(true);
 $('again').onclick = deliver;
 $('code').textContent = document.querySelector('script[type="module"]').textContent.trim();
 $('copy').onclick = async () => {
